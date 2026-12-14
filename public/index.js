@@ -36,7 +36,7 @@ function showError(message) {
     errorEl.textContent = message;
     errorEl.setAttribute("aria-live", "assertive");
     errorEl.style.display = "block";
-    errorEl.focus && errorEl.focus();
+    errorEl.focus?.();
   }
 }
 
@@ -164,6 +164,7 @@ async function sendTransaction(isAdding) {
     }
   } catch (err) {
     // Save to IndexedDB if offline
+    console.error("Failed to post transaction; queueing it for offline sync:", err);
     saveRecord(transaction);
     nameEl.value = "";
     amountEl.value = "";

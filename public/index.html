@@ -60,7 +60,7 @@
     <div class="wrapper">
       <header>
         <h1>Budget Tracker</h1>
-        <div class="total" role="banner" aria-live="polite">
+        <div class="total" aria-live="polite">
           <div>
             Your total is: $<span id="total" aria-label="Current balance"
               >0</span
@@ -70,7 +70,7 @@
       </header>
 
       <main>
-        <form role="form" aria-labelledby="transaction-form-title">
+        <form aria-labelledby="transaction-form-title">
           <h2 id="transaction-form-title" class="sr-only">Add Transaction</h2>
 
           <div class="form-group">
@@ -106,11 +106,11 @@
             >
           </div>
 
-          <div
+          <fieldset
             class="transaction-buttons"
-            role="group"
             aria-label="Transaction actions"
           >
+            <legend class="sr-only">Transaction actions</legend>
             <button
               type="button"
               id="add-btn"
@@ -135,7 +135,7 @@
             >
               <i class="fa fa-trash" aria-hidden="true"></i> Clear Pending
             </button>
-          </div>
+          </fieldset>
 
           <div class="help-text">
             <small id="add-help">Add money to your budget</small>
@@ -153,11 +153,7 @@
 
         <section class="transactions" aria-labelledby="transactions-title">
           <h2 id="transactions-title">Transaction History</h2>
-          <div
-            class="table-container"
-            role="region"
-            aria-label="Transaction list"
-          >
+          <section class="table-container" aria-label="Transaction list">
             <table role="table" aria-labelledby="transactions-title">
               <thead>
                 <tr>
@@ -169,7 +165,7 @@
                 <!-- Transactions will be populated here -->
               </tbody>
             </table>
-          </div>
+          </section>
         </section>
 
         <section class="chart-section" aria-labelledby="chart-title">
@@ -177,7 +173,6 @@
           <div class="chart-container">
             <canvas
               id="my-chart"
-              role="img"
               aria-label="Line chart showing balance over time"
               aria-describedby="chart-description"
             ></canvas>

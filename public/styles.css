@@ -160,6 +160,11 @@ input[type="number"]:focus {
   gap: var(--spacing-md);
   flex-wrap: wrap;
   margin-bottom: var(--spacing-md);
+  /* Reset <fieldset> UA defaults (border, padding, margin, min-width) */
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--spacing-md) 0;
+  min-width: 0;
 }
 
 .btn {
@@ -245,6 +250,11 @@ input[type="number"]:focus {
 /* Sections */
 section {
   margin-bottom: var(--spacing-xl);
+}
+
+/* Nested scroll region inside the transactions section carries no margin */
+section section {
+  margin-bottom: 0;
 }
 
 section h2 {
